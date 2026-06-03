@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="h-full bg-slate-50">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>JuriSimulados - Direito do Trabalho</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100dvh;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        
+        .ios-scroll {
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .perspective-1000 {
+            perspective: 1000px;
+            -webkit-perspective: 1000px;
+        }
+        .preserve-3d {
+            transform-style: preserve-3d;
+            -webkit-transform-style: preserve-3d;
+        }
+        .backface-hidden {
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            transform: translate3d(0, 0, 0);
+            -webkit-transform: translate3d(0, 0, 0);
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+            -webkit-transform: rotateY(180deg);
+        }
+
+        .tabs-container::-webkit-scrollbar {
+            display: none;
+        }
+        .tabs-container {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        select, button {
+            font-size: 16px !important;
+        }
+
+        .ios-shadow {
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05), 0 2px 8px -1px rgba(0, 0, 0, 0.03);
+        }
+    </style>
+</head>
+<body class="flex flex-col text-slate-800 antialiased overflow-x-hidden bg-slate-50">
+
+    <header class="bg-white border-b border-slate-100 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-14 items-center">
+                <div class="flex items-center space-x-2">
+                    <div class="p-1.5 bg-indigo-600 rounded-lg text-white shadow-md shadow-indigo-100">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="text-base font-bold text-slate-900 tracking-tight block">JuriSimulados</span>
+                        <span class="text-[10px] block text-slate-400 -mt-1 font-medium">Revisão Otimizada</span>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-3 text-xs text-slate-500">
+                    <div class="flex items-center space-x-1">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        <span class="font-bold text-slate-700" id="header-quiz-progress">0%</span>
+                    </div>
+                    <div class="border-l border-slate-200 h-3"></div>
+                    <div class="flex items-center space-x-1">
+                        <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+                        <span class="font-bold text-slate-700" id="header-card-mastered">0/25</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="bg-white border-b border-slate-100 sticky top-14 z-20">
+        <div class="max-w-7xl mx-auto px-2">
+            <div class="flex space-x-4 overflow-x-auto py-2.5 tabs-container -webkit-overflow-scrolling-touch snap-x">
+                <button onclick="switchTab('dashboard')" id="tab-dashboard" class="nav-tab active flex items-center space-x-1.5 py-1.5 px-3.5 rounded-full bg-indigo-50 text-indigo-700 font-semibold text-xs transition-all focus:outline-none whitespace-nowrap snap-center">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2v-4zM14 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2v-4z"></path></svg>
+                    <span>Início</span>
+                </button>
+                <button onclick="switchTab('simulado')" id="tab-simulado" class="nav-tab flex items-center space-x-1.5 py-1.5 px-3.5 rounded-full text-slate-500 font-medium text-xs hover:bg-slate-50 transition-all focus:outline-none whitespace-nowrap snap-center">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+                    <span>Simulado</span>
+                </button>
+                <button onclick="switchTab('flashcards')" id="tab-flashcards" class="nav-tab flex items-center space-x-1.5 py-1.5 px-3.5 rounded-full text-slate-500 font-medium text-xs hover:bg-slate-50 transition-all focus:outline-none whitespace-nowrap snap-center">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                    <span>Flashcards</span>
+                </button>
+                <button onclick="switchTab('resumos')" id="tab-resumos" class="nav-tab flex items-center space-x-1.5 py-1.5 px-3.5 rounded-full text-slate-500 font-medium text-xs hover:bg-slate-50 transition-all focus:outline-none whitespace-nowrap snap-center">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                    <span>Resumos</span>
+                </button>
+                <button onclick="switchTab('desempenho')" id="tab-desempenho" class="nav-tab flex items-center space-x-1.5 py-1.5 px-3.5 rounded-full text-slate-500 font-medium text-xs hover:bg-slate-50 transition-all focus:outline-none whitespace-nowrap snap-center">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10a2 2 0 01-2 2h-2a2 2 0 01-2-2zm0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                    <span>Estatísticas</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-4 md:py-6 ios-scroll">
+
+        <!-- ==================== TAB: DASHBOARD ==================== -->
+        <section id="content-dashboard" class="tab-content block space-y-4">
+            <!-- Banner Inicial -->
+            <div class="bg-gradient-to-r from-indigo-700 to-indigo-900 rounded-2xl p-5 text-white ios-shadow relative overflow-hidden">
+                <div class="max-w-md relative z-10 space-y-2">
+                    <span class="inline-block px-2 py-0.5 bg-indigo-500 bg-opacity-30 rounded-full text-[10px] font-bold uppercase tracking-wider text-indigo-200">Revisão Conectada</span>
+                    <h1 class="text-xl sm:text-2xl font-extrabold">Gabarite Trabalho</h1>
+                    <p class="text-indigo-100 text-xs leading-relaxed">
+                        Sistema mobile para fixação rápida do material "RESPOSTAS REVISÃO.pdf". Desenvolvido sob medida para telas de toque.
+                    </p>
+                    <div class="pt-1 flex space-x-2">
+                        <button onclick="switchTab('simulado')" class="px-3.5 py-1.5 bg-white text-indigo-700 font-bold text-xs rounded-xl hover:bg-slate-100 transition-all flex items-center space-x-1.5">
+                            <span>Jogar Simulado</span>
+                        </button>
+                        <button onclick="switchTab('flashcards')" class="px-3.5 py-1.5 bg-indigo-600 text-white border border-indigo-500 font-bold text-xs rounded-xl hover:bg-indigo-500 transition-all">
+                            Treinar Cards
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mini Cartões Estatísticos -->
+            <div class="grid grid-cols-2 gap-3">
+                <div class="bg-white p-4 rounded-xl border border-slate-100 ios-shadow flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Aproveitamento</h3>
+                        <span class="text-xl font-bold text-slate-800 mt-1 block" id="dash-accuracy">0%</span>
+                    </div>
+                    <div class="space-y-1.5 pt-2">
+                        <div class="flex justify-between text-[9px] text-slate-400 font-bold">
+                            <span>Respondidas</span>
+                            <span id="dash-answered-count">0/17</span>
+                        </div>
+                        <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+                            <div id="dash-answered-bar" class="bg-indigo-600 h-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-4 rounded-xl border border-slate-100 ios-shadow flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Memorização</h3>
+                        <span class="text-xl font-bold text-slate-800 mt-1 block" id="dash-cards-total">0/25</span>
+                    </div>
+                    <div class="space-y-1.5 pt-2">
+                        <div class="flex justify-between text-[9px] text-slate-400 font-bold">
+                            <span>Dominados</span>
+                            <span id="dash-cards-pct">0%</span>
+                        </div>
+                        <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+                            <div id="dash-cards-bar" class="bg-amber-500 h-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Conselho IA Dinâmico -->
+            <div class="bg-white p-4 rounded-xl border border-slate-100 ios-shadow space-y-1">
+                <div class="flex items-center space-x-1">
+                    <span class="text-xs bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded-full font-bold">Dica IA</span>
+                </div>
+                <p class="text-xs text-slate-600 leading-relaxed pt-1" id="dash-suggestion">
+                    Carregando recomendação do sistema...
+                </p>
+                <div id="quick-action-container" class="pt-2"></div>
+            </div>
+
+            <!-- Tópicos para Estudo Rápido -->
+            <div class="space-y-2.5">
+                <h3 class="text-xs font-bold uppercase text-slate-400 tracking-wider">Escolha por Assunto</h3>
+                <div class="grid grid-cols-2 gap-3">
+                    <div onclick="openSummary(1)" class="p-3 bg-white border border-slate-100 rounded-xl hover:border-indigo-200 hover:shadow-sm transition-all">
+                        <h4 class="font-bold text-slate-800 text-xs">Salário x Remuneração</h4>
+                        <p class="text-[10px] text-slate-400 mt-0.5">Fundamentos e Gorjetas.</p>
+                    </div>
+                    <div onclick="openSummary(2)" class="p-3 bg-white border border-slate-100 rounded-xl hover:border-indigo-200 hover:shadow-sm transition-all">
+                        <h4 class="font-bold text-slate-800 text-xs">Utilidade &amp; Adicionais</h4>
+                        <p class="text-[10px] text-slate-400 mt-0.5">Insalubridade/Perigo.</p>
+                    </div>
+                    <div onclick="openSummary(3)" class="p-3 bg-white border border-slate-100 rounded-xl hover:border-indigo-200 hover:shadow-sm transition-all">
+                        <h4 class="font-bold text-slate-800 text-xs">Estabilidades</h4>
+                        <p class="text-[10px] text-slate-400 mt-0.5">Gestante e CIPA.</p>
+                    </div>
+                    <div onclick="openSummary(4)" class="p-3 bg-white border border-slate-100 rounded-xl hover:border-indigo-200 hover:shadow-sm transition-all">
+                        <h4 class="font-bold text-slate-800 text-xs">Rescisão e FGTS</h4>
+                        <p class="text-[10px] text-slate-400 mt-0.5">Resolução, Resilição.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB: SIMULADO ==================== -->
+        <section id="content-simulado" class="tab-content hidden space-y-4">
+            <!-- Card de Questão -->
+            <div class="bg-white border border-slate-100 rounded-xl ios-shadow p-4 space-y-4">
+                <div class="flex justify-between items-center pb-2 border-b border-slate-100">
+                    <span class="text-[9px] font-bold text-indigo-600 uppercase tracking-widest bg-indigo-50 px-2 py-0.5 rounded-full" id="quiz-category">Categoria</span>
+                    <span class="text-[10px] font-bold text-slate-400" id="quiz-question-counter">Questão 1/17</span>
+                </div>
+
+                <div class="space-y-1">
+                    <h2 class="text-sm sm:text-base font-bold text-slate-900 leading-snug" id="quiz-question-text">
+                        Enunciado da pergunta?
+                    </h2>
+                </div>
+
+                <!-- Lista de Opções -->
+                <div class="space-y-2" id="quiz-options-container"></div>
+
+                <!-- Bloco de Explicação Personalizada -->
+                <div id="quiz-explanation-box" class="hidden transition-all duration-300 p-4 rounded-xl border flex gap-3">
+                    <div class="flex-shrink-0" id="quiz-explanation-icon"></div>
+                    <div class="space-y-1 flex-grow">
+                        <h4 class="font-bold text-xs" id="quiz-explanation-title">Resultado</h4>
+                        <p class="text-xs leading-relaxed text-slate-600" id="quiz-explanation-text">Explicação com fundamentação jurídica do artigo.</p>
+                    </div>
+                </div>
+
+                <!-- Ações do Quiz -->
+                <div class="flex justify-between items-center pt-2 border-t border-slate-100">
+                    <button onclick="navigateQuiz(-1)" class="px-3.5 py-2 text-xs font-semibold text-slate-600 bg-slate-100 rounded-xl hover:bg-slate-200 transition-all flex items-center space-x-1.5">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
+                        <span>Anterior</span>
+                    </button>
+                    <div class="flex space-x-2">
+                        <button onclick="openResetDialog()" class="px-3 py-2 text-xs font-semibold text-slate-400 hover:text-rose-600 transition-all">
+                            Reiniciar
+                        </button>
+                        <button id="next-quiz-btn" onclick="navigateQuiz(1)" class="px-4 py-2 bg-indigo-600 text-white font-bold text-xs rounded-xl hover:bg-indigo-700 transition-all flex items-center space-x-1.5">
+                            <span>Próxima</span>
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mapa do Simulado Simplificado -->
+            <div class="bg-white border border-slate-100 rounded-xl ios-shadow p-3.5 space-y-3">
+                <h3 class="font-bold text-slate-900 text-xs tracking-tight flex justify-between">
+                    <span>Mapa do Simulado</span>
+                    <span class="text-[10px] text-slate-400" id="quiz-answered-badge">0/17 Respondidas</span>
+                </h3>
+                
+                <div class="grid grid-cols-6 gap-1.5" id="quiz-map-grid"></div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB: FLASHCARDS ==================== -->
+        <section id="content-flashcards" class="tab-content hidden space-y-4">
+            <div class="flex flex-col items-center max-w-md mx-auto space-y-4">
+                
+                <!-- Controles do Topo do Card -->
+                <div class="w-full flex justify-between items-center px-1">
+                    <div>
+                        <h2 class="text-xs font-bold uppercase text-slate-400 tracking-wider">Treino por Assunto</h2>
+                    </div>
+                    <select id="flashcard-filter" onchange="filterFlashcards(this.value)" class="bg-white border border-slate-200 rounded-lg text-[11px] font-bold text-slate-600 px-2 py-1 focus:outline-none focus:border-indigo-500">
+                        <option value="ALL">Todos os Cartões</option>
+                        <option value="Remuneração">Salário &amp; Remuneração</option>
+                        <option value="Adicionais">Adicionais</option>
+                        <option value="Estabilidade">Estabilidades</option>
+                        <option value="Rescisão">Extinção Contratual</option>
+                    </select>
+                </div>
+
+                <!-- Conteiner de Rotação Otimizado para Safari Mobile -->
+                <div class="w-full h-72 perspective-1000 cursor-pointer" onclick="flipCard()">
+                    <div id="flashcard-inner" class="relative w-full h-full preserve-3d duration-300 transition-transform">
+                        
+                        <!-- Lado da Frente (Pergunta) -->
+                        <div class="absolute inset-0 backface-hidden bg-white border border-slate-100 rounded-2xl p-6 flex flex-col justify-between ios-shadow">
+                            <div class="flex justify-between items-center">
+                                <span class="text-[9px] font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-full uppercase" id="card-front-tag">Categoria</span>
+                                <span class="text-[10px] text-slate-400 font-bold" id="card-front-index">CARD 1/25</span>
+                            </div>
+                            <div class="text-center py-2 flex flex-col items-center justify-center flex-grow">
+                                <span class="text-[9px] font-semibold text-slate-400 uppercase tracking-widest block mb-1">Doutrina / Lei</span>
+                                <h3 class="text-base font-extrabold text-slate-950 leading-relaxed" id="card-front-text">Frente</h3>
+                            </div>
+                            <div class="text-center text-[10px] font-bold text-indigo-500 flex justify-center items-center space-x-1">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 15H9"></path></svg>
+                                <span>Toque para revelar a resposta</span>
+                            </div>
+                        </div>
+
+                        <!-- Lado de Trás (Resposta) -->
+                        <div class="absolute inset-0 backface-hidden bg-indigo-950 text-white rounded-2xl p-6 flex flex-col justify-between ios-shadow rotate-y-180">
+                            <div class="flex justify-between items-center">
+                                <span class="text-[9px] font-bold text-indigo-300 bg-white bg-opacity-10 px-2 py-0.5 rounded-full uppercase" id="card-back-tag">Categoria</span>
+                                <span class="text-[10px] text-indigo-300 font-bold" id="card-back-index">CARD 1/25</span>
+                            </div>
+                            <div class="text-center py-2 flex flex-col justify-center flex-grow overflow-y-auto">
+                                <span class="text-[9px] font-semibold text-indigo-300 uppercase tracking-widest block mb-1">Fundamento Correto</span>
+                                <p class="text-xs leading-relaxed text-slate-100 whitespace-pre-line" id="card-back-text">Resposta</p>
+                            </div>
+                            <div class="text-center text-[10px] font-bold text-indigo-200">
+                                <span>Toque para ver a pergunta</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Sistema Leitner Simplificado para Touch -->
+                <div class="w-full space-y-3">
+                    <div class="flex justify-between space-x-2">
+                        <button onclick="gradeCard('TRY_AGAIN', event)" class="flex-grow py-3 bg-rose-50 text-rose-700 font-bold rounded-xl border border-rose-100 text-xs flex items-center justify-center space-x-1">
+                            <span>Ainda Estudando 📖</span>
+                        </button>
+                        <button onclick="gradeCard('MASTERED', event)" class="flex-grow py-3 bg-emerald-50 text-emerald-700 font-bold rounded-xl border border-emerald-100 text-xs flex items-center justify-center space-x-1">
+                            <span>Já sei! Dominado 🏆</span>
+                        </button>
+                    </div>
+
+                    <!-- Controles de Navegação Rápida -->
+                    <div class="flex justify-between items-center text-xs text-slate-500 font-medium px-1 pt-1">
+                        <button onclick="navigateCard(-1)" class="flex items-center space-x-1 hover:text-slate-800">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
+                            <span>Anterior</span>
+                        </button>
+                        <span id="flashcard-status-label" class="font-bold">Carregando...</span>
+                        <button onclick="navigateCard(1)" class="flex items-center space-x-1 hover:text-slate-800">
+                            <span>Próximo</span>
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== TAB: RESUMOS ==================== -->
+        <section id="content-resumos" class="tab-content hidden space-y-4">
+            <!-- Barra Seletora Lateral convertida em Dropdown nativo no mobile para melhor UX -->
+            <div class="bg-white border border-slate-100 rounded-xl p-3 ios-shadow">
+                <label for="summary-select" class="block text-[10px] font-bold uppercase text-slate-400 tracking-wider mb-1.5">Escolha o Assunto para Leitura:</label>
+                <select id="summary-select" onchange="scrollToSummary(this.value)" class="w-full bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold text-slate-700 px-3 py-2 focus:outline-none focus:border-indigo-500">
+                    <!-- Preenchido via JS -->
+                </select>
+            </div>
+
+            <!-- Corpo Editorial dos Resumos -->
+            <div class="space-y-4" id="resumos-corpo">
+                <!-- Gerado via JS -->
+            </div>
+        </section>
+
+        <!-- ==================== TAB: DESEMPENHO ==================== -->
+        <section id="content-desempenho" class="tab-content hidden space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                
+                <!-- Indicador de Aproveitamento Circular -->
+                <div class="bg-white border border-slate-100 rounded-xl p-4 ios-shadow flex flex-col justify-between space-y-3">
+                    <h3 class="font-bold text-slate-900 text-xs uppercase text-slate-400">Aproveitamento</h3>
+                    <div class="flex items-center justify-center py-2">
+                        <div class="relative w-28 h-28 flex items-center justify-center">
+                            <svg class="w-full h-full transform -rotate-90">
+                                <circle cx="56" cy="56" r="46" class="text-slate-100" stroke-width="9" stroke="currentColor" fill="transparent"/>
+                                <circle cx="56" cy="56" r="46" id="radial-progress-bar" class="text-indigo-600 transition-all duration-700" stroke-width="9" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="289" stroke="currentColor" fill="transparent"/>
+                            </svg>
+                            <div class="absolute text-center">
+                                <span class="text-2xl font-extrabold text-slate-800" id="stat-accuracy-text">0%</span>
+                                <span class="text-[8px] block font-bold text-slate-400 uppercase tracking-wider">Aproveitamento</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 text-center text-xs">
+                        <div class="p-2 bg-slate-50 rounded-lg">
+                            <span class="text-slate-400 text-[9px] uppercase font-bold block">Acertos</span>
+                            <span class="text-base font-bold text-emerald-600" id="stat-correct">0</span>
+                        </div>
+                        <div class="p-2 bg-slate-50 rounded-lg">
+                            <span class="text-slate-400 text-[9px] uppercase font-bold block">Erros</span>
+                            <span class="text-base font-bold text-rose-600" id="stat-wrong">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Aproveitamento por Matéria -->
+                <div class="bg-white border border-slate-100 rounded-xl p-4 ios-shadow space-y-3">
+                    <h3 class="font-bold text-slate-900 text-xs uppercase text-slate-400">Pontuação por Matéria</h3>
+                    <div class="space-y-3.5" id="stats-topic-container">
+                        <!-- Barras de progresso das categorias de assunto inseridas via JS -->
+                    </div>
+                </div>
+
+                <!-- Análise IA e Diagnóstico -->
+                <div class="bg-white border border-slate-100 rounded-xl p-4 ios-shadow space-y-3 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-xs uppercase text-slate-400">Direcionamento de Foco</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed pt-1.5" id="diagnostico-feedback">
+                            Responda pelo menos 3 questões do simulado para gerar uma análise de estudos com base em inteligência adaptativa.
+                        </p>
+                    </div>
+                    <div id="diagnostico-recom-card" class="p-3 bg-indigo-50 border border-indigo-100 rounded-xl hidden">
+                        <span class="text-[9px] font-bold text-indigo-700 uppercase tracking-widest block mb-0.5">Assunto Crítico</span>
+                        <p class="text-xs text-indigo-900 font-semibold leading-relaxed" id="diagnostico-recom-text">Análise de pontos fracos...</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Custom iOS Modal -->
+    <div id="ios-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm transition-all duration-300">
+        <div class="bg-white w-full max-w-xs rounded-2xl overflow-hidden ios-shadow text-center p-5 space-y-3 transform scale-95 transition-transform duration-300" id="ios-modal-card">
+            <div class="p-2 bg-rose-50 text-rose-600 w-12 h-12 rounded-full mx-auto flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+            </div>
+            <div class="space-y-1">
+                <h3 class="font-bold text-slate-900 text-base">Zerar Simulado?</h3>
+                <p class="text-xs text-slate-500 leading-relaxed">Você perderá o histórico das questões respondidas e seu progresso atual de acertos.</p>
+            </div>
+            <div class="flex space-x-2 pt-2">
+                <button onclick="closeResetDialog()" class="flex-grow py-2.5 bg-slate-100 text-slate-600 font-semibold text-xs rounded-xl focus:outline-none">Cancelar</button>
+                <button onclick="confirmResetQuiz()" class="flex-grow py-2.5 bg-rose-600 text-white font-bold text-xs rounded-xl focus:outline-none">Zerar Tudo</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notificações Toast Otimizadas -->
+    <div id="toast" class="fixed bottom-4 left-4 right-4 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-slate-900 text-white py-3 px-4 rounded-xl shadow-lg flex items-center space-x-2.5 text-xs font-semibold">
+        <span id="toast-icon"></span>
+        <span id="toast-message">Mensagem</span>
+    </div>
+
+    <script>
+        const QUESTION_DATABASE = [
+            {
+                id: 1,
+                category: "Remuneração",
+                question: "De acordo com o artigo 457 da CLT, qual é a distinção correta entre os conceitos jurídicos de salário e remuneração?",
+                options: [
+                    "Salário e remuneração possuem exatamente o mesmo significado.",
+                    "Remuneração compreende apenas o salário-base pago pelo patrão.",
+                    "Remuneração é composta pelo salário acrescido de outras parcelas recebidas pelo empregado, como gorjetas, adicionais, comissões, entre outras.",
+                    "As gorjetas integram o salário-base direto do empregado."
+                ],
+                correct: 2,
+                rationale: "Alternativa correta: C. Conforme o Art. 457 da CLT, a remuneração é um conceito mais amplo que o salário. Ela engloba o salário (pago pelo empregador) mais gorjetas, adicionais, comissões e gratificações habituais."
+            },
+            {
+                id: 2,
+                category: "Remuneração",
+                question: "O chamado salário 'in natura' ou salário utilidade corresponde a:",
+                options: [
+                    "Apenas ao pagamento realizado em dinheiro corrente nacional.",
+                    "Ao pagamento realizado exclusivamente por terceiros alheios à relação.",
+                    "Às utilidades fornecidas habitualmente pelo empregador ao empregado (como moradia, alimentação, veículo ou habitação).",
+                    "A verbas de caráter exclusivamente indenizatório."
+                ],
+                correct: 2,
+                rationale: "Alternativa correta: C. O salário 'in natura' (Art. 458 da CLT) ocorre quando o empregador fornece vantagens habituais como contraprestação pelo trabalho, tais como moradia e alimentação."
+            },
+            {
+                id: 3,
+                category: "Adicionais",
+                question: "As verbas indenizatórias diferem-se das verbas salariais. São exemplos típicos de verbas com fins de ressarcimento:",
+                options: [
+                    "Horas extras e adicional noturno.",
+                    "Gratificação natalina e comissões.",
+                    "Ajuda de custo e diárias para viagem.",
+                    "Adicional de insalubridade e periculosidade."
+                ],
+                correct: 2,
+                rationale: "Alternativa correta: C. A ajuda de custo e as diárias para viagens servem para ressarcir despesas que o trabalhador teve para a prestação do serviço, não possuindo natureza salarial."
+            },
+            {
+                id: 4,
+                category: "Remuneração",
+                question: "Na equiparação salarial, o empregado de referência que já ganha mais é o paradigma. Aquele que recebe salário menor e busca judicialmente a isonomia salarial é o:",
+                options: [
+                    "Substituto temporário.",
+                    "Equiparando.",
+                    "Sucessor.",
+                    "Paradigma direto."
+                ],
+                correct: 1,
+                rationale: "Alternativa correta: B. O trabalhador que pleiteia a equiparação e busca alcançar a igualdade de salários é denominado 'equiparando'."
+            },
+            {
+                id: 5,
+                category: "Remuneração",
+                question: "O acúmulo de função caracteriza-se essencialmente quando:",
+                options: [
+                    "O empregado é dispensado sem justa causa.",
+                    "O empregado exerce atividades habituais além das contratadas, sem a devida contraprestação salarial.",
+                    "O empregado trabalha eventualmente em horário noturno.",
+                    "Ocorreu redução salarial autorizada por negociação coletiva."
+                ],
+                correct: 1,
+                rationale: "Alternativa correta: B. Ocorre acúmulo de função quando o empregado, de forma habitual, realiza atribuições extras e de maior complexidade adicionais àquelas para as quais foi contratado."
+            },
+            {
+                id: 6,
+                category: "Estabilidade",
+                question: "O lapso temporal de vigência da estabilidade provisória da gestante é:",
+                options: [
+                    "Da contratação até o parto.",
+                    "Desde a confirmação da gravidez até cinco meses após o parto.",
+                    "Apenas durante a licença-maternidade.",
+                    "Até um ano após o parto."
+                ],
+                correct: 1,
+                rationale: "Alternativa correta: B. Previsto no Art. 10, II, 'b' do ADCT da CF, a estabilidade vai da confirmação da gravidez (concepção na vigência contratual) até cinco meses após o parto."
+            },
+            {
+                id: 7,
+                category: "Adicionais",
+                question: "Sobre os adicionais de insalubridade e periculosidade, assinale a opção correta de acordo com a CLT:",
+                options: [
+                    "Insalubridade incide sobre o salário-base, enquanto a periculosidade incide sobre o salário-mínimo.",
+                    "Insalubridade varia nos percentuais de 10%, 20% ou 40% (calculados em regra sobre o salário-mínimo), e a periculosidade corresponde a 30% sobre o salário-base.",
+                    "O trabalhador exposto a ambos os riscos pode acumulá-los normalmente na folha de pagamento.",
+                    "A caracterização da periculosidade independe de perícia técnica."
+                ],
+                correct: 1,
+                rationale: "Alternativa correta: B. A insalubridade é calculada em graus (10%, 20% ou 40% em regra sobre o mínimo) e periculosidade é fixo de 30% sobre o salário-base. Em regra geral, veda-se a cumulação."
+            },
+            {
+                id: 8,
+                category: "Rescisão",
+                question: "A rescisão indireta do contrato de trabalho (Art. 483 da CLT) funciona juridicamente como:",
+                options: [
+                    "O pedido de demissão voluntária comum do trabalhador.",
+                    "A extinção do contrato de trabalho por força maior involuntária.",
+                    "Uma justa causa do empregador aplicada pelo empregado, motivada por falta grave patronal.",
+                    "A dispensa do empregado por justa causa disciplinar."
+                ],
+                correct: 2,
+                rationale: "Alternativa correta: C. É a 'justa causa' patronal. Diante de descumprimentos graves da empresa (como agressões, rigor excessivo, atraso de salário), o trabalhador rompe o contrato judicialmente mantendo verbas rescisórias."
+            },
+            {
+                id: 9,
+                category: "Estabilidade",
+                question: "Sobre a estabilidade provisória do membro da CIPA, assinale a afirmativa correta:",
+                options: [
+                    "Todos os membros indicados pelo empregador e empregados gozam da garantia.",
+                    "É destinada apenas aos representantes eleitos pelos empregados (incluindo suplentes), do registro de candidatura até um ano após o término do mandato.",
+                    "Os membros da CIPA possuem imunidade absoluta contra demissões por justa causa.",
+                    "Começa na posse e termina no último dia do mandato ativo."
+                ],
+                correct: 1,
+                rationale: "Alternativa correta: B. Conforme o ADCT, Art. 10, II, 'a', a estabilidade protege os representantes eleitos (titulares e suplentes) dos trabalhadores, vedada dispensa arbitrária até 1 ano após o mandato."
+            },
+            {
+                id: 10,
+                category: "Rescisão",
+                question: "Qual a diferença conceitual de extinção contratual entre Resilição e Resolução?",
+                options: [
+                    "A resilição decorre da manifestação de vontade das partes (unilateral ou amigável), enquanto a resolução fundamenta-se no descumprimento contratual ou falta grave.",
+                    "A resolução ocorre por término do prazo determinado, e a resilição por aposentadoria.",
+                    "Significam o mesmo instituto jurídico, sem qualquer distinção conceitual.",
+                    "A resilição é necessariamente judicial."
+                ],
+                correct: 0,
+                rationale: "Alternativa correta: A. Resilição = manifestação de vontade (pedido de demissão, acordo ou demissão imotivada). Resolução = quebra ou inadimplemento contratual por falta grave (justa causa ou rescisão indireta)."
+            },
+            {
+                id: 11,
+                category: "Rescisão",
+                question: "O FGTS (Fundo de Garantia do Tempo de Serviço) é regulamentado pela Lei 8.036/90. Sobre seu funcionamento, assinale a afirmativa correta:",
+                options: [
+                    "Consiste em um desconto mensal de 8% da remuneração em folha de pagamento.",
+                    "Trata-se de depósito mensal correspondente em regra a 8% do salário, realizado obrigatoriamente pelo empregador (proibido o desconto do trabalhador).",
+                    "A multa indenizatória em caso de demissão sem justa causa é de 10%.",
+                    "Pode ser sacado integralmente na rescisão por justa causa."
+                ],
+                correct: 1,
+                rationale: "Alternativa correta: B. O depósito mensal do FGTS é de 8% e constitui dever do empregador, sendo proibido descontar qualquer valor do salário do trabalhador."
+            },
+            {
+                id: 12,
+                category: "Rescisão",
+                question: "Se um empregador reduzir o trabalho do empregado por peça ou tarefa de modo a afetar sensivelmente seus salários, o trabalhador terá direito a:",
+                options: [
+                    "Aceitar sem contestação sob o poder de jus variandi.",
+                    "Pleitear a rescisão indireta do contrato sob fundamentação do art. 483, 'g' da CLT.",
+                    "Apenas pedir demissão com perda total das verbas rescisórias.",
+                    "Entrar em greve obrigatória individual."
+                ],
+                correct: 1,
+                rationale: "Alternativa correta: B. Reduzir de forma drástica as tarefas de forma a afetar os salários é falta grave e configura conduta descrita expressamente na CLT como hipótese de rescisão indireta."
+            },
+            {
+                id: 13,
+                category: "Remuneração",
+                question: "Os valores recebidos a título de gorjetas, pagos habitualmente por clientes:",
+                options: [
+                    "Têm natureza jurídica de salário base.",
+                    "São considerados remuneração para fins legais de reflexos trabalhistas.",
+                    "São parcelas que não afetam ou geram reflexos de 13º e férias.",
+                    "São classificados exclusivamente como prêmios de liberalidade."
+                ],
+                correct: 1,
+                rationale: "Alternativa correta: B. A gorjeta integra a remuneração do trabalhador conforme o Art. 457 da CLT. Apesar de gerarem reflexos, não são pagas diretamente pelo patrão e não equivalem ao salário base."
+            },
+            {
+                id: 14,
+                category: "Remuneração",
+                question: "O veículo fornecido pelo patrão ao garçom para a execução indispensável do seu trabalho tem caráter de:",
+                options: [
+                    "Salário utilidade habitual.",
+                    "Instrumento de trabalho, não possuindo natureza salarial.",
+                    "Adicional de periculosidade móvel.",
+                    "Remuneração por comissão."
+                ],
+                correct: 1,
+                rationale: "Alternativa correta: B. Conforme o Art. 458, §2º da CLT, utilidades fornecidas 'para' a realização das tarefas (ferramentas de trabalho) não são consideradas salário in natura."
+            },
+            {
+                id: 15,
+                category: "Estabilidade",
+                question: "Uma empregada descobre a gravidez após ter sido dispensada sem justa causa. Ela possui direito à estabilidade?",
+                options: [
+                    "Não, pois o empregador desconhecia o estado gravídico no momento exato do desligamento.",
+                    "Sim, pois o fato gerador da estabilidade é a concepção ocorrida durante o contrato, independente de descoberta ou notificação posterior.",
+                    "Apenas se o sindicato aprovar a reintegração em 24 horas.",
+                    "Apenas se houver um acordo judicial prévio."
+                ],
+                correct: 1,
+                rationale: "Alternativa correta: B. Súmula 244 do TST consagra que o direito à estabilidade provisória decorre da concepção em vigência contratual. O desconhecimento patronal não afasta o dever de proteção."
+            },
+            {
+                id: 16,
+                category: "Rescisão",
+                question: "O aviso-prévio consiste em:",
+                options: [
+                    "Um desconto compulsório do FGTS pelo término natural do contrato.",
+                    "A comunicação antecipada da intenção de romper o contrato de trabalho sem justa causa, evitando surpresas para a outra parte.",
+                    "A dispensa por justa causa devido a indisciplina.",
+                    "A indenização paga em caso de morte do trabalhador."
+                ],
+                correct: 1,
+                rationale: "Alternativa correta: B. O aviso-prévio é o anúncio formal com prazo mínimo de 30 dias de antecedência para preparar a saída amigável, podendo ser trabalhado ou indenizado."
+            },
+            {
+                id: 17,
+                category: "Estabilidade",
+                question: "Caso uma empregada gestante cometa um ato de improbidade ou indisciplina grave durante o período de estabilidade provisória:",
+                options: [
+                    "Ela jamais poderá ser demitida devido ao direito de imunidade total.",
+                    "Poderá ser dispensada por justa causa de forma legítima, mediante a devida comprovação dos atos gravosos (Art. 482 da CLT).",
+                    "A estabilidade é suspensa e reativada após 1 ano.",
+                    "O empregador é multado de forma automática."
+                ],
+                correct: 1,
+                rationale: "Alternativa correta: B. A estabilidade gestacional limita apenas a dispensa sem justa causa (imotivada). A prática comprovada de falta grave autoriza a aplicação da demissão por justa causa."
+            }
+        ];
+
+        const FLASHCARD_DATABASE = [
+            { id: 1, tag: "Remuneração", front: "Conceito de Remuneração (Gênero)", back: "É a soma do salário-base pago diretamente pelo empregador com outras parcelas recebidas em razão do cargo, como as gorjetas pagas por terceiros (Art. 457 da CLT)." },
+            { id: 2, tag: "Remuneração", front: "Conceito de Salário (Espécie)", back: "É a contraprestação devida e paga de forma direta e exclusiva pelo empregador ao empregado pelo tempo à disposição." },
+            { id: 3, tag: "Remuneração", front: "Natureza jurídica das gorjetas", back: "Integram a remuneração do empregado, mas não o salário-base estrito de pagamento do patrão." },
+            { id: 4, tag: "Remuneração", front: "Requisito para caracterização do Salário 'in natura'", back: "O fornecimento habitual de bens ou vantagens concedidos 'pelo' trabalho (como bônus/ganho pessoal), e não 'para' a execução do trabalho." },
+            { id: 5, tag: "Remuneração", front: "Utilidades fornecidas 'para' o trabalho", back: "São ferramentas e equipamentos indispensáveis para viabilizar o serviço (ex: carro do entregador ou EPI). Não possuem natureza salarial." },
+            { id: 6, tag: "Remuneração", front: "Natureza jurídica da Ajuda de Custo e Diárias", back: "Possuem natureza estritamente indenizatória; visam ressarcir despesas necessárias e não integram a remuneração do trabalhador." },
+            { id: 7, tag: "Adicionais", front: "Exemplos de verbas com natureza salarial de condição", back: "1. Adicional de insalubridade\n2. Adicional de periculosidade\n3. Adicional noturno" },
+            { id: 8, tag: "Remuneração", front: "Definição de Paradigma", back: "É o trabalhador que serve de modelo/referência na equiparação salarial por exercer função idêntica." },
+            { id: 9, tag: "Remuneração", front: "Definição de Equiparando", back: "É o trabalhador que pleiteia a igualdade salarial na ação de equiparação." },
+            { id: 10, tag: "Remuneração", front: "Configuração do acúmulo de função", back: "Ocorre quando o empregado desempenha de forma fixa e habitual tarefas extras e de maior complexidade do que as contratadas, sem reajuste salarial." },
+            { id: 11, tag: "Estabilidade", front: "Marco inicial da estabilidade da gestante", back: "Inicia-se no momento da confirmação da gravidez (concepção na vigência do contrato de trabalho)." },
+            { id: 12, tag: "Estabilidade", front: "Marco final da estabilidade da gestante", back: "Termina exatamente cinco meses após o parto (Artigo 10, II, 'b' do ADCT da CF)." },
+            { id: 13, tag: "Adicionais", front: "Base de cálculo da periculosidade", back: "Incide exclusivamente sobre o salário-base do trabalhador, sem o acréscimo de prêmios, gratificações ou participações nos lucros." },
+            { id: 14, tag: "Adicionais", front: "Percentual legal do adicional de periculosidade", back: "Percentual fixo de 30% (Artigo 193, §1º da CLT)." },
+            { id: 15, tag: "Adicionais", front: "Base de cálculo da insalubridade", back: "Em regra geral, calcula-se sobre o valor do salário-mínimo nacional." },
+            { id: 16, tag: "Adicionais", front: "Graus e adicionais de insalubridade", back: "Grau Mínimo: 10%\nGrau Médio: 20%\nGrau Máximo: 40%" },
+            { id: 17, tag: "Adicionais", front: "Regra de cumulação dos adicionais", back: "A legislação veda a cumulação simultânea de insalubridade e periculosidade na folha de pagamento; o trabalhador deve optar por um." },
+            { id: 18, tag: "Rescisão", front: "Conceito de Rescisão Indireta", back: "É a justa causa aplicada pelo empregado ao patrão decorrente de falta grave (Artigo 483 da CLT), mantendo direito a todas as verbas rescisórias." },
+            { id: 19, tag: "Rescisão", front: "Hipótese de rescisão indireta econômica", back: "A redução extrema do trabalho por peça ou tarefa provocada pelo empregador que afete diretamente o salário final." },
+            { id: 20, tag: "Estabilidade", front: "Quem possui estabilidade provisória na CIPA?", back: "Apenas os representantes eleitos pelos trabalhadores (titulares e suplentes). Os indicados pela diretoria da empresa não têm garantia." },
+            { id: 21, tag: "Estabilidade", front: "Período da estabilidade do membro da CIPA", back: "Desde o registro de candidatura até um ano após o término do mandato." },
+            { id: 22, tag: "Rescisão", front: "Diferença: Resilição", back: "Extinção contratual por manifestação de vontade (dispensa imotivada ou pedido de demissão)." },
+            { id: 23, tag: "Rescisão", front: "Diferença: Resolução", back: "Extinção por inadimplemento contratual por falta grave de uma das partes (demissão por justa causa ou rescisão indireta)." },
+            { id: 24, front: "Direito da gestante demitida sem justa causa", back: "Reintegração imediata e recebimento de salários do afastamento, ou indenização substitutiva integral de todo o período estabilitário." },
+            { id: 25, tag: "Remuneração", front: "Conceito de Jus Variandi", back: "Poder de direção que possibilita pequenas alterações organizacionais rotineiras pelo empregador, desde que não tragam prejuízos ao trabalhador." }
+        ];
+
+        const SUMMARY_DATABASE = [
+            {
+                id: 1,
+                title: "1. Salário vs Remuneração",
+                content: `### Distinção Básica (CLT, Art. 457)
+A remuneração representa o **gênero**, e o salário representa a **espécie**.
+*   **Salário:** É a contraprestação devida e paga de forma direta e exclusiva pelo empregador ao empregado em razão do trabalho prestado ou tempo de serviço à disposição.
+*   **Remuneração:** É a soma total dos valores recebidos pelo trabalhador. Enquadra o salário base pago pelo patrão mais outras parcelas de origem salarial como gorjetas (pagas por terceiros), comissões, adicionais e gratificações habituais.
+
+### Natureza Jurídica das Gorjetas
+A gorjeta integra a remuneração do trabalhador, mas **não o salário base estrito** pago pelo empregador. Isso significa que as gorjetas repercutem em reflexos como 13º salário e férias, mas não servem de base para parcelas de cálculo direto de salário base.`
+            },
+            {
+                id: 2,
+                title: "2. Salário-Utilidade e Adicionais",
+                content: `### Regra de Ouro do Salário "In Natura" (CLT, Art. 458)
+Para definir se uma utilidade fornecida pela empresa (veículo, telefone, alimentação) é salário ou não, usa-se a regra do propósito de utilidade:
+*   **Utilidade 'Para' o Trabalho:** Ferramenta indispensável para que a atividade ocorra (ex: EPI, carro do vendedor de rota, celular corporativo obrigatório). **Não tem natureza salarial.**
+*   **Utilidade 'Pelo' Trabalho:** Representa uma vantagem financeira, benefício pessoal ou acréscimo de patrimônio do trabalhador fornecido de maneira habitual (ex: carro cedido para lazer, mensalidades de academias não ligadas ao trabalho). **Adquire natureza salarial.**
+
+### Adicional de Insalubridade (Art. 189 a 192, CLT)
+*   **Fator:** Exposição a agentes nocivos à saúde (físicos, químicos ou biológicos) acima de limites de tolerância.
+*   **Base:** Geralmente calculada sobre o **salário-mínimo**.
+*   **Graus:** Mínimo (10%), Médio (20%) ou Máximo (40%).
+
+### Adicional de Periculosidade (Art. 193, CLT)
+*   **Fator:** Exposição a risco iminente de morte ou grave acidente (explosivos, inflamáveis, eletricidade, segurança armada, uso de moto profissional).
+*   **Base:** Incide estritamente sobre o **salário-base** do empregado.
+*   **Percentual:** Único e fixo de 30%.
+
+*Nota Importante:* Em regra geral, a legislação trabalhista proíbe a cumulação simultânea de ambos os adicionais na folha de pagamento. O trabalhador deve optar por um deles.`
+            },
+            {
+                id: 3,
+                title: "3. Estabilidades Provisórias",
+                content: `### Estabilidade da Gestante (Art. 10, II, 'b', ADCT)
+Protege a empregada contra dispensa arbitrária ou imotivada.
+*   **Duração:** Desde a confirmação da gravidez (concepção na vigência do contrato) até 5 meses após o parto.
+*   **Fato Gerador:** A data da concepção é o que importa. O desconhecimento da gravidez pelo patrão ou pela gestante na demissão não anula o direito de estabilidade (Súmula 244 do TST).
+*   **Falta Grave:** Gestante sob estabilidade pode ser demitida por justa causa caso cometa falta grave comprovada (Art. 482 da CLT).
+
+### Estabilidade do Membro da CIPA (Art. 10, II, 'a', ADCT)
+*   **Beneficiários:** Apenas os representantes eleitos pelos empregados (titulares e suplentes).
+*   *Atenção:* Empregados indicados ou nomeados pelo empregador para a direção da CIPA não gozam de estabilidade.
+*   **Duração:** Desde o registro de candidatura até 1 ano após o término do mandato.`
+            },
+            {
+                id: 4,
+                title: "4. Extinção de Contrato e FGTS",
+                content: `### Classificação Doutrinária da Extinção
+*   **Resilição:** Extinção por vontade simples de uma das partes (pedido de demissão ou demissão sem justa causa) ou consensual (distrato por acordo comum).
+*   **Resolução:** Extinção por infração ou descumprimento culposo das obrigações por uma das partes (demissão por justa causa ou rescisão indireta).
+
+### Rescisão Indireta (Justa Causa do Empregador - Art. 483, CLT)
+Ocorre quando a falta grave é do patrão. O trabalhador declara extinto o contrato em juízo e saca todas as verbas como se fosse demitido sem justa causa. Exemplos:
+*   Redução drástica do trabalho por peças/tarefas que afete gravemente o salário final.
+*   Rigor excessivo, ofensas físicas, morais, ou perigo manifesto de mal considerável.
+
+### FGTS e Fundo Protetor (Lei 8.036/90)
+*   Depósito mensal obrigatório equivalente a 8% do salário bruto.
+*   Não pode ser descontado do trabalhador.
+*   Nas demissões sem justa causa ou rescisões indiretas, o patrão é obrigado a pagar uma multa indenizatória de 40% sobre o montante acumulado.`
+            }
+        ];
+
+        let activeTab = 'dashboard';
+        
+        let quizState = {
+            currentIndex: 0,
+            answers: Array(QUESTION_DATABASE.length).fill(null),
+        };
+
+        let flashcardState = {
+            currentIndex: 0,
+            mastery: {}, 
+            isFlipped: false,
+            currentFilter: 'ALL'
+        };
+
+        function loadSavedProgress() {
+            try {
+                const savedQuiz = localStorage.getItem('juriquiz_answers');
+                if (savedQuiz) {
+                    quizState.answers = JSON.parse(savedQuiz);
+                }
+                const savedMastery = localStorage.getItem('juricards_mastery');
+                if (savedMastery) {
+                    flashcardState.mastery = JSON.parse(savedMastery);
+                }
+            } catch (e) {
+                console.error("Erro ao ler o localStorage do dispositivo", e);
+            }
+        }
+
+        function saveProgress() {
+            try {
+                localStorage.setItem('juriquiz_answers', JSON.stringify(quizState.answers));
+                localStorage.setItem('juricards_mastery', JSON.stringify(flashcardState.mastery));
+            } catch (e) {
+                console.error("Erro ao escrever no localStorage", e);
+            }
+        }
+
+        window.onload = function() {
+            loadSavedProgress();
+            initQuizMap();
+            loadQuestion(0);
+            initFlashcards();
+            initResumos();
+            updatePerformanceView();
+            updateDashboardStats();
+        };
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                btn.className = "nav-tab flex items-center space-x-1.5 py-1.5 px-3.5 rounded-full text-slate-500 font-medium text-xs hover:bg-slate-50 transition-all focus:outline-none whitespace-nowrap snap-center";
+            });
+            document.querySelectorAll('.tab-content').forEach(section => {
+                section.className = "tab-content hidden space-y-4";
+            });
+
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            if (activeBtn) {
+                activeBtn.className = "nav-tab active flex items-center space-x-1.5 py-1.5 px-3.5 rounded-full bg-indigo-50 text-indigo-700 font-semibold text-xs transition-all focus:outline-none whitespace-nowrap snap-center";
+                activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            }
+
+            const activeSection = document.getElementById(`content-${tabId}`);
+            if (activeSection) {
+                activeSection.className = "tab-content block space-y-4";
+            }
+
+            activeTab = tabId;
+
+            if (tabId === 'desempenho') {
+                updatePerformanceView();
+            }
+            if (tabId === 'dashboard') {
+                updateDashboardStats();
+            }
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showNotification(message, type = 'info') {
+            const toast = document.getElementById('toast');
+            const msgSpan = document.getElementById('toast-message');
+            const iconSpan = document.getElementById('toast-icon');
+
+            msgSpan.textContent = message;
+            
+            if (type === 'success') {
+                iconSpan.innerHTML = '✅';
+                toast.className = "fixed bottom-4 left-4 right-4 z-50 transform translate-y-0 opacity-100 transition-all duration-300 bg-emerald-800 text-white py-3 px-4 rounded-xl shadow-lg flex items-center space-x-2.5 text-xs font-semibold";
+            } else if (type === 'error') {
+                iconSpan.innerHTML = '❌';
+                toast.className = "fixed bottom-4 left-4 right-4 z-50 transform translate-y-0 opacity-100 transition-all duration-300 bg-rose-800 text-white py-3 px-4 rounded-xl shadow-lg flex items-center space-x-2.5 text-xs font-semibold";
+            } else {
+                iconSpan.innerHTML = '💡';
+                toast.className = "fixed bottom-4 left-4 right-4 z-50 transform translate-y-0 opacity-100 transition-all duration-300 bg-slate-900 text-white py-3 px-4 rounded-xl shadow-lg flex items-center space-x-2.5 text-xs font-semibold";
+            }
+
+            setTimeout(() => {
+                toast.className = "fixed bottom-4 left-4 right-4 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-slate-900 text-white py-3 px-4 rounded-xl shadow-lg flex items-center space-x-2.5 text-xs font-semibold";
+            }, 2500);
+        }
+
+        function openResetDialog() {
+            const modal = document.getElementById('ios-modal');
+            const card = document.getElementById('ios-modal-card');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                card.classList.remove('scale-95');
+                card.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeResetDialog() {
+            const modal = document.getElementById('ios-modal');
+            const card = document.getElementById('ios-modal-card');
+            card.classList.remove('scale-100');
+            card.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 150);
+        }
+
+        function confirmResetQuiz() {
+            closeResetDialog();
+            quizState.answers = Array(QUESTION_DATABASE.length).fill(null);
+            quizState.currentIndex = 0;
+            saveProgress();
+            initQuizMap();
+            loadQuestion(0);
+            updateDashboardStats();
+            showNotification("Simulado resetado!", "info");
+        }
+
+        function initQuizMap() {
+            const grid = document.getElementById('quiz-map-grid');
+            grid.innerHTML = '';
+            
+            QUESTION_DATABASE.forEach((q, index) => {
+                const btn = document.createElement('button');
+                btn.id = `map-btn-${index}`;
+                btn.textContent = index + 1;
+                btn.onclick = () => loadQuestion(index);
+                btn.className = "py-2 text-xs font-bold rounded-lg text-slate-500 bg-slate-100 border border-slate-200 transition-all focus:outline-none";
+                grid.appendChild(btn);
+            });
+            updateQuizMapStyles();
+        }
+
+        function updateQuizMapStyles() {
+            QUESTION_DATABASE.forEach((q, index) => {
+                const btn = document.getElementById(`map-btn-${index}`);
+                if (!btn) return;
+
+                btn.className = "py-2.5 text-xs font-extrabold rounded-lg transition-all focus:outline-none text-center ";
+
+                const userAnswer = quizState.answers[index];
+                
+                if (index === quizState.currentIndex) {
+                    btn.className += "border-2 border-indigo-600 bg-indigo-50 text-indigo-700 shadow-sm ";
+                } else if (userAnswer !== null) {
+                    if (userAnswer === q.correct) {
+                        btn.className += "bg-emerald-500 text-white border border-emerald-500 shadow-sm ";
+                    } else {
+                        btn.className += "bg-rose-500 text-white border border-rose-500 shadow-sm ";
+                    }
+                } else {
+                    btn.className += "bg-slate-100 text-slate-500 border border-slate-200 ";
+                }
+            });
+
+            const answeredCount = quizState.answers.filter(a => a !== null).length;
+            document.getElementById('quiz-answered-badge').textContent = `${answeredCount}/${QUESTION_DATABASE.length} Respondidas`;
+        }
+
+        function loadQuestion(index) {
+            if (index < 0 || index >= QUESTION_DATABASE.length) return;
+            quizState.currentIndex = index;
+
+            const q = QUESTION_DATABASE[index];
+            
+            document.getElementById('quiz-category').textContent = q.category;
+            document.getElementById('quiz-question-counter').textContent = `Questão ${index + 1} de ${QUESTION_DATABASE.length}`;
+            document.getElementById('quiz-question-text').textContent = q.question;
+
+            const optionsContainer = document.getElementById('quiz-options-container');
+            optionsContainer.innerHTML = '';
+
+            const alreadyAnswered = quizState.answers[index] !== null;
+
+            q.options.forEach((opt, oIdx) => {
+                const optBtn = document.createElement('button');
+                optBtn.className = "w-full text-left p-3.5 rounded-xl border transition-all flex items-start space-x-3 text-xs sm:text-sm focus:outline-none ios-shadow ";
+                
+                const labelLetter = String.fromCharCode(65 + oIdx);
+                
+                let labelStyle = "w-5.5 h-5.5 rounded-md font-bold flex items-center justify-center text-[10px] flex-shrink-0 ";
+                let btnStyle = "border-slate-100 hover:border-indigo-200 bg-white ";
+
+                if (alreadyAnswered) {
+                    const selectedIdx = quizState.answers[index];
+                    optBtn.disabled = true;
+
+                    if (oIdx === q.correct) {
+                        btnStyle = "border-emerald-500 bg-emerald-50 text-emerald-900 ";
+                        labelStyle += "bg-emerald-600 text-white ";
+                    } else if (oIdx === selectedIdx) {
+                        btnStyle = "border-rose-400 bg-rose-50 text-rose-900 ";
+                        labelStyle += "bg-rose-600 text-white ";
+                    } else {
+                        btnStyle = "border-slate-100 bg-slate-50 text-slate-400 opacity-60 ";
+                        labelStyle += "bg-slate-200 text-slate-400 ";
+                    }
+                } else {
+                    labelStyle += "bg-slate-100 text-slate-500 ";
+                }
+
+                optBtn.className += btnStyle;
+                optBtn.onclick = () => selectOption(index, oIdx);
+
+                optBtn.innerHTML = `
+                    <span class="${labelStyle}">${labelLetter}</span>
+                    <span class="font-semibold flex-grow leading-relaxed">${opt}</span>
+                `;
+                optionsContainer.appendChild(optBtn);
+            });
+
+            const explanationBox = document.getElementById('quiz-explanation-box');
+            if (alreadyAnswered) {
+                const userSelected = quizState.answers[index];
+                const isCorrect = userSelected === q.correct;
+                
+                explanationBox.classList.remove('hidden');
+                document.getElementById('quiz-explanation-text').textContent = q.rationale;
+
+                if (isCorrect) {
+                    explanationBox.className = "p-4 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-900 flex gap-2.5";
+                    document.getElementById('quiz-explanation-title').textContent = "Resposta Correta! Perfeito!";
+                    document.getElementById('quiz-explanation-icon').innerHTML = `
+                        <div class="p-1 bg-emerald-600 rounded-lg text-white">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                        </div>
+                    `;
+                } else {
+                    explanationBox.className = "p-4 rounded-xl border border-rose-200 bg-rose-50 text-rose-900 flex gap-2.5";
+                    document.getElementById('quiz-explanation-title').textContent = "Você errou. Vamos revisar?";
+                    document.getElementById('quiz-explanation-icon').innerHTML = `
+                        <div class="p-1 bg-rose-600 rounded-lg text-white">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
+                        </div>
+                    `;
+                }
+            } else {
+                explanationBox.classList.add('hidden');
+            }
+
+            const nextBtn = document.getElementById('next-quiz-btn');
+            if (index === QUESTION_DATABASE.length - 1) {
+                nextBtn.innerHTML = `<span>Ver Resultados</span>`;
+                nextBtn.onclick = () => switchTab('desempenho');
+            } else {
+                nextBtn.innerHTML = `
+                    <span>Próxima</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
+                `;
+                nextBtn.onclick = () => navigateQuiz(1);
+            }
+
+            updateQuizMapStyles();
+        }
+
+        function selectOption(qIdx, oIdx) {
+            if (quizState.answers[qIdx] !== null) return;
+
+            quizState.answers[qIdx] = oIdx;
+            saveProgress();
+
+            const q = QUESTION_DATABASE[qIdx];
+            const isCorrect = oIdx === q.correct;
+
+            if (isCorrect) {
+                showNotification("Gabaritou!", "success");
+            } else {
+                showNotification("Resposta incorreta. Leia o resumo!", "error");
+            }
+
+            loadQuestion(qIdx);
+            updateDashboardStats();
+        }
+
+        function navigateQuiz(step) {
+            const nextIdx = quizState.currentIndex + step;
+            if (nextIdx >= 0 && nextIdx < QUESTION_DATABASE.length) {
+                loadQuestion(nextIdx);
+            }
+        }
+
+        function getFilteredCards() {
+            if (flashcardState.currentFilter === 'ALL') {
+                return FLASHCARD_DATABASE;
+            }
+            return FLASHCARD_DATABASE.filter(c => c.tag === flashcardState.currentFilter);
+        }
+
+        function initFlashcards() {
+            flashcardState.currentIndex = 0;
+            flashcardState.isFlipped = false;
+            
+            const inner = document.getElementById('flashcard-inner');
+            inner.classList.remove('rotate-y-180');
+
+            renderFlashcard();
+        }
+
+        function renderFlashcard() {
+            const cards = getFilteredCards();
+            const statusLabel = document.getElementById('flashcard-status-label');
+
+            if (cards.length === 0) {
+                document.getElementById('card-front-text').textContent = "Nenhum cartão neste filtro.";
+                document.getElementById('card-front-tag').textContent = "Buscador";
+                document.getElementById('card-front-index').textContent = "0/0";
+                
+                document.getElementById('card-back-text').textContent = "Sem dados cadastrados.";
+                document.getElementById('card-back-tag').textContent = "Buscador";
+                document.getElementById('card-back-index').textContent = "0/0";
+                
+                statusLabel.textContent = "0 cards";
+                return;
+            }
+
+            const currentCard = cards[flashcardState.currentIndex];
+            const total = cards.length;
+
+            document.getElementById('card-front-text').textContent = currentCard.front;
+            document.getElementById('card-front-tag').textContent = currentCard.tag || "Trabalho";
+            document.getElementById('card-front-index').textContent = `CARD ${flashcardState.currentIndex + 1}/${total}`;
+
+            document.getElementById('card-back-text').textContent = currentCard.back;
+            document.getElementById('card-back-tag').textContent = currentCard.tag || "Trabalho";
+            document.getElementById('card-back-index').textContent = `CARD ${flashcardState.currentIndex + 1}/${total}`;
+
+            const status = flashcardState.mastery[currentCard.id];
+            if (status === 'MASTERED') {
+                statusLabel.innerHTML = `<span class="text-emerald-600 font-extrabold text-[11px] uppercase">Dominado 🏆</span>`;
+            } else if (status === 'TRY_AGAIN') {
+                statusLabel.innerHTML = `<span class="text-rose-600 font-extrabold text-[11px] uppercase">Estudando 📖</span>`;
+            } else {
+                statusLabel.innerHTML = `<span class="text-slate-400 text-[10px] uppercase">Não Visualizado</span>`;
+            }
+
+            updateHeaderCardProgress();
+        }
+
+        function updateHeaderCardProgress() {
+            const totalCards = FLASHCARD_DATABASE.length;
+            const masteredCount = Object.values(flashcardState.mastery).filter(v => v === 'MASTERED').length;
+            document.getElementById('header-card-mastered').textContent = `${masteredCount}/${totalCards}`;
+        }
+
+        function flipCard() {
+            flashcardState.isFlipped = !flashcardState.isFlipped;
+            const inner = document.getElementById('flashcard-inner');
+            if (flashcardState.isFlipped) {
+                inner.classList.add('rotate-y-180');
+            } else {
+                inner.classList.remove('rotate-y-180');
+            }
+        }
+
+        function navigateCard(step) {
+            const cards = getFilteredCards();
+            if (cards.length === 0) return;
+
+            flashcardState.isFlipped = false;
+            document.getElementById('flashcard-inner').classList.remove('rotate-y-180');
+
+            setTimeout(() => {
+                flashcardState.currentIndex = (flashcardState.currentIndex + step + cards.length) % cards.length;
+                renderFlashcard();
+            }, 100);
+        }
+
+        function gradeCard(level, event) {
+            if (event) event.stopPropagation();
+
+            const cards = getFilteredCards();
+            if (cards.length === 0) return;
+
+            const card = cards[flashcardState.currentIndex];
+            flashcardState.mastery[card.id] = level;
+            saveProgress();
+
+            if (level === 'MASTERED') {
+                showNotification("Marcado como Dominado!", "success");
+            } else {
+                showNotification("Revisão de reforço agendada.", "info");
+            }
+
+            renderFlashcard();
+            updateDashboardStats();
+
+            setTimeout(() => {
+                navigateCard(1);
+            }, 500);
+        }
+
+        function filterFlashcards(tag) {
+            flashcardState.currentFilter = tag;
+            initFlashcards();
+        }
+
+        function initResumos() {
+            const selector = document.getElementById('summary-select');
+            const corpo = document.getElementById('resumos-corpo');
+            
+            selector.innerHTML = '';
+            corpo.innerHTML = '';
+
+            SUMMARY_DATABASE.forEach((doc, idx) => {
+                const option = document.createElement('option');
+                option.value = doc.id;
+                option.textContent = doc.title;
+                selector.appendChild(option);
+
+                const card = document.createElement('div');
+                card.id = `summary-card-${doc.id}`;
+                card.className = "bg-white border border-slate-100 rounded-xl p-5 ios-shadow space-y-3.5 scroll-mt-28";
+                
+                const parsedContent = doc.content
+                    .replace(/### (.*)/g, '<h4 class="font-bold text-slate-900 text-sm border-b border-slate-100 pb-1 mt-4 mb-2">$1</h4>')
+                    .replace(/\*   \*\*(.*?)\*\* (.*)/g, '<li class="ml-3 list-disc text-xs text-slate-600 mt-1"><strong class="text-slate-800">$1</strong> $2</li>')
+                    .replace(/\*   \*\*(.*?)\*\*:(.*)/g, '<li class="ml-3 list-disc text-xs text-slate-600 mt-1"><strong class="text-slate-800">$1</strong>: $2</li>')
+                    .replace(/_Note_ (.*)/g, '<p class="text-[11px] italic text-indigo-600 bg-indigo-50 p-2.5 rounded-lg mt-3">$1</p>')
+                    .replace(/\* (.*)/g, '<li class="ml-3 list-disc text-xs text-slate-600 mt-1">$1</li>');
+
+                card.innerHTML = `
+                    <div class="flex items-center space-x-1.5">
+                        <span class="px-2 py-0.5 bg-indigo-50 text-indigo-700 text-[9px] font-bold rounded uppercase">Revisão Rápida</span>
+                    </div>
+                    <h2 class="text-base font-bold text-slate-900 border-b border-slate-100 pb-2">${doc.title}</h2>
+                    <div class="space-y-2.5 leading-relaxed text-slate-600 text-xs">
+                        ${parsedContent}
+                    </div>
+                `;
+                corpo.appendChild(card);
+            });
+        }
+
+        function scrollToSummary(docId) {
+            document.getElementById('summary-select').value = docId;
+            const target = document.getElementById(`summary-card-${docId}`);
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function openSummary(docId) {
+            switchTab('resumos');
+            setTimeout(() => {
+                scrollToSummary(docId);
+            }, 150);
+        }
+
+        function calculateMetrics() {
+            const answered = quizState.answers.filter(a => a !== null).length;
+            
+            let correct = 0;
+            let wrong = 0;
+
+            const categoryStats = {
+                "Remuneração": { answered: 0, correct: 0 },
+                "Adicionais": { answered: 0, correct: 0 },
+                "Estabilidade": { answered: 0, correct: 0 },
+                "Rescisão": { answered: 0, correct: 0 }
+            };
+
+            quizState.answers.forEach((ans, qIdx) => {
+                if (ans === null) return;
+                const q = QUESTION_DATABASE[qIdx];
+                
+                categoryStats[q.category].answered++;
+
+                if (ans === q.correct) {
+                    correct++;
+                    categoryStats[q.category].correct++;
+                } else {
+                    wrong++;
+                }
+            });
+
+            const accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+
+            return {
+                answered,
+                correct,
+                wrong,
+                accuracy,
+                categoryStats
+            };
+        }
+
+        function updatePerformanceView() {
+            const metrics = calculateMetrics();
+
+            document.getElementById('stat-accuracy-text').textContent = `${metrics.accuracy}%`;
+            
+            const strokeDashOffset = 289 - (289 * metrics.accuracy) / 100;
+            document.getElementById('radial-progress-bar').setAttribute('stroke-dashoffset', strokeDashOffset);
+
+            document.getElementById('stat-correct').textContent = metrics.correct;
+            document.getElementById('stat-wrong').textContent = metrics.wrong;
+
+            const topicContainer = document.getElementById('stats-topic-container');
+            topicContainer.innerHTML = '';
+
+            Object.keys(metrics.categoryStats).forEach(cat => {
+                const stat = metrics.categoryStats[cat];
+                const pct = stat.answered > 0 ? Math.round((stat.correct / stat.answered) * 100) : 0;
+                
+                let barColor = "bg-indigo-600";
+                if (pct >= 80) barColor = "bg-emerald-500";
+                else if (pct < 50 && stat.answered > 0) barColor = "bg-rose-500";
+
+                const row = document.createElement('div');
+                row.className = "space-y-1";
+                row.innerHTML = `
+                    <div class="flex justify-between text-[11px] font-bold text-slate-600">
+                        <span>${cat}</span>
+                        <span>${stat.correct}/${stat.answered} (${pct}%)</span>
+                    </div>
+                    <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                        <div class="h-full ${barColor} transition-all duration-500" style="width: ${stat.answered > 0 ? pct : 0}%"></div>
+                    </div>
+                `;
+                topicContainer.appendChild(row);
+            });
+
+            const diagnosticoText = document.getElementById('diagnostico-feedback');
+            const recomCard = document.getElementById('diagnostico-recom-card');
+            const recomText = document.getElementById('diagnostico-recom-text');
+
+            if (metrics.answered < 3) {
+                diagnosticoText.textContent = "Resolva ao menos 3 questões para liberar as recomendações dinâmicas de estudo e identificar seus gargalos.";
+                recomCard.classList.add('hidden');
+            } else {
+                diagnosticoText.innerHTML = `Identificamos aproveitamento geral de <strong>${metrics.accuracy}%</strong> nas suas <strong>${metrics.answered} respostas</strong> dadas.`;
+                
+                let weakTopic = null;
+                let minPct = 101;
+
+                Object.keys(metrics.categoryStats).forEach(cat => {
+                    const stat = metrics.categoryStats[cat];
+                    if (stat.answered > 0) {
+                        const pct = (stat.correct / stat.answered) * 100;
+                        if (pct < minPct) {
+                            minPct = pct;
+                            weakTopic = cat;
+                        }
+                    }
+                });
+
+                if (weakTopic && minPct < 75) {
+                    recomCard.classList.remove('hidden');
+                    recomCard.className = "p-3 bg-indigo-50 border border-indigo-100 rounded-xl";
+                    let targetDocId = 1;
+                    if (weakTopic === "Adicionais") targetDocId = 2;
+                    else if (weakTopic === "Estabilidade") targetDocId = 3;
+                    else if (weakTopic === "Rescisão") targetDocId = 4;
+
+                    recomText.innerHTML = `Sua pior performance está em <strong>${weakTopic} (${Math.round(minPct)}%)</strong>. <span onclick="openSummary(${targetDocId})" class="underline text-indigo-700 font-extrabold block mt-1 cursor-pointer">Revisar Capítulo Recomendado &rarr;</span>`;
+                } else if (metrics.accuracy >= 85) {
+                    recomCard.classList.remove('hidden');
+                    recomCard.className = "p-3 bg-emerald-50 border border-emerald-100 rounded-xl text-emerald-900";
+                    recomText.innerHTML = `<span class="text-emerald-800 font-bold block mb-0.5">🎯 Desempenho de Elite!</span> Pronto para a prova! Continue fixando dados com os flashcards rápidos.`;
+                } else {
+                    recomCard.classList.add('hidden');
+                }
+            }
+        }
+
+        function updateDashboardStats() {
+            const metrics = calculateMetrics();
+            
+            document.getElementById('dash-accuracy').textContent = `${metrics.accuracy}%`;
+            document.getElementById('dash-answered-count').textContent = `${metrics.answered}/${QUESTION_DATABASE.length}`;
+            
+            const pctAnswered = Math.round((metrics.answered / QUESTION_DATABASE.length) * 100);
+            document.getElementById('dash-answered-bar').style.width = `${pctAnswered}%`;
+            document.getElementById('header-quiz-progress').textContent = `${pctAnswered}%`;
+
+            const totalCards = FLASHCARD_DATABASE.length;
+            const masteredCount = Object.values(flashcardState.mastery).filter(v => v === 'MASTERED').length;
+            document.getElementById('dash-cards-total').textContent = `${masteredCount}/${totalCards}`;
+            
+            const pctCards = Math.round((masteredCount / totalCards) * 100);
+            document.getElementById('dash-cards-pct').textContent = `${pctCards}%`;
+            document.getElementById('dash-cards-bar').style.width = `${pctCards}%`;
+
+            const dAdvice = document.getElementById('dash-suggestion');
+            const quickActionContainer = document.getElementById('quick-action-container');
+
+            if (metrics.answered === 0) {
+                dAdvice.textContent = "Seu simulado está zerado! Comece respondendo às primeiras questões para mapear seu conhecimento atual.";
+                quickActionContainer.innerHTML = `
+                    <button onclick="switchTab('simulado')" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 transition-all flex items-center space-x-1">
+                        <span>Carregar Simulador &rarr;</span>
+                    </button>
+                `;
+            } else if (metrics.accuracy < 70) {
+                dAdvice.textContent = "Sua média de acertos está abaixo de 70%. Recomendamos revisar o material em pdf através de nossos guias de leitura rápida.";
+                quickActionContainer.innerHTML = `
+                    <button onclick="switchTab('resumos')" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 transition-all flex items-center space-x-1">
+                        <span>Abrir Guias de Estudo &rarr;</span>
+                    </button>
+                `;
+            } else {
+                dAdvice.textContent = "Excelente média! Para fixar o conteúdo na memória de longo prazo, faça uma rodada de revisão rápida com nossos cartões.";
+                quickActionContainer.innerHTML = `
+                    <button onclick="switchTab('flashcards')" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 transition-all flex items-center space-x-1">
+                        <span>Iniciar Flashcards Ativos &rarr;</span>
+                    </button>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
